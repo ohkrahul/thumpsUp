@@ -1,0 +1,19 @@
+/* Storm Night: cinematic. The deck's own night navy, red for the brand, electric blue only for lightning. */
+@import '@fontsource/anton/400.css';
+
+html[data-variant='storm'] {
+  --bg: #050A24; --bg-media: #030616; --panel: #0C1438; --panel-line: rgba(61, 184, 255, 0.22);
+  --brand: #D9141E; --bolt: #3DB8FF; --bolt-core: #F2FAFF; --text: #F4F6FA; --text-2: #9AA3BF;
+  --tile-safe: #1F6BFF; --tile-danger: #D9141E; --flash: #CFEFFF; --veil: rgba(3, 6, 22, 0.88);
+  --font-display: 'Anton', Impact, sans-serif; --case: uppercase; --track: 0.01em; --lh: 0.92;
+  --radius: 14px;
+  --card-shadow: 0 0 0 1px rgba(61, 184, 255, 0.2), 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 70px rgba(31, 107, 255, 0.16);
+  --slide-bg: radial-gradient(120% 70% at 50% 125%, rgba(31, 72, 255, 0.3), transparent 62%), var(--bg);
+  --open-bg: linear-gradient(rgba(5, 10, 36, 0.35), rgba(5, 10, 36, 0.6)), url('/img/bg-lightning.webp') center / cover, var(--bg);
+}
+/* chapter openers sit in the storm */
+[data-variant='storm'] .slide[data-strike]:not(.open) { background: linear-gradient(rgba(5, 10, 36, 0.86), rgba(5, 10, 36, 0.93)), url('/img/bg-lightning.webp') center / cover, var(--bg); }
+[data-variant='storm'] .open-title { text-shadow: 0 0 60px rgba(61, 184, 255, 0.45); }
+[data-variant='storm'] .slide-head .label { color: var(--bolt); }
+[data-variant='storm'] .coil-title { text-shadow: 0 0 40px rgba(61, 184, 255, 0.5); }
+[data-variant='storm'] .site-header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(5, 10, 36, 0.85), transparent); }
