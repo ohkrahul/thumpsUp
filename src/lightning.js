@@ -1,6 +1,7 @@
 // Lightning, drawn on a 2D canvas. Every variant uses the same bolt; only its style differs (variant `bolt`):
 // { glow: blur px (0 = flat), width: px, jag: how far it wanders, depth: subdivisions (low = sharp zigzag) }.
 // Colours always come from CSS: --bolt (the body) and --bolt-core (the hot centre).
+import { thunder } from './sound.js';
 
 /** Midpoint-displacement bolt from (x1, y1) to (x2, y2): the main path plus a few forks. */
 export function bolt(x1, y1, x2, y2, { jag = 0.22, depth = 6, forks = 2 } = {}) {
@@ -71,8 +72,9 @@ export function fit(canvas) {
   return ctx;
 }
 
-/** A strike on the full-screen #sky canvas: a few flickering bolts over ~0.4 s, then gone. */
-export function strike(style, { from, to } = {}) {
+/** A strike on the full-screen #sky canvas: a few flickering bolts over ~0.35 s, then gone. `sound` (0–1) plays
+ * thunder in step with it: the crack on the first bright frame, crackles on the flickers. */
+export function strike(style, { from, to, sound = 0 } = {}) {
   const sky = document.getElementById('sky');
   const ctx = fit(sky);
   const c = colors();
@@ -81,6 +83,7 @@ export function strike(style, { from, to } = {}) {
   const [x1, y1] = from ?? [W * (0.25 + Math.random() * 0.5), -20];
   const [x2, y2] = to ?? [x1 + (Math.random() - 0.5) * W * 0.4, H * (0.55 + Math.random() * 0.35)];
   let f = 0;
+  if (sound) thunder(sound);
   const frame = () => {
     ctx.clearRect(0, 0, W, H);
     if (f < 7) {

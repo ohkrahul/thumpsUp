@@ -19,8 +19,12 @@ export function hoverZoom(slideEl, items, grow, { onOpen } = {}) {
   let open = null;
   let timer = 0;
   let px = 0, py = 0;
+  let start = null; // where the pointer was when this slide arrived
+  let armed = false; // only a hand on the mouse opens a zoom: a slide arriving under a resting pointer must not
 
   const show = (item) => {
+    // never a creative that hasn't finished arriving (or is still hidden behind a later click)
+    if (!armed || open || window.deck?.state?.busy || +getComputedStyle(item).opacity < 0.99) return; // …or mid-glide
     const el = grow(item);
     const keep = el.style.transform;
     el.style.transform = 'none';
@@ -49,7 +53,16 @@ export function hoverZoom(slideEl, items, grow, { onOpen } = {}) {
       onComplete: () => item.classList.remove('is-zoomed') });
   };
 
-  on(window, 'pointermove', (e) => ((px = e.clientX), (py = e.clientY)));
+  on(window, 'pointermove', (e) => {
+    px = e.clientX;
+    py = e.clientY;
+    start ??= [px, py];
+    if (!armed && Math.hypot(px - start[0], py - start[1]) > 12) {
+      armed = true;
+      const under = items.find((it) => it.matches(':hover'));
+      if (under) timer = setTimeout(() => show(under), 160);
+    }
+  });
   items.forEach((it) => {
     on(it, 'pointerenter', () => {
       if (open) return;

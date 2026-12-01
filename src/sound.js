@@ -28,7 +28,12 @@ const unlock = () => {
 addEventListener('pointerdown', unlock, { capture: true });
 addEventListener('keydown', unlock, { capture: true });
 
-const ready = () => !muted && ac && ac.state === 'running';
+// A context unlocked by this very click may still be resuming: sounds scheduled now play the moment it runs.
+const ready = () => {
+  if (muted || !ac) return false;
+  if (ac.state === 'suspended') ac.resume();
+  return true;
+};
 
 function noise(sec, brown = false) {
   const buf = ac.createBuffer(1, Math.ceil(ac.sampleRate * sec), ac.sampleRate);
@@ -59,22 +64,29 @@ function filter(type, f, q = 0.7) {
   return n;
 }
 
-/** A crack, then a long rumble. */
+/** Thunder shaped to the drawn bolt (lightning.js strike): a sharp crack with the first bright flash, a crackle on
+ * each flicker after it (to ~0.35 s), and a rumble that rolls off by ~1.7 s. */
 export function thunder(power = 1) {
   if (!ready()) return;
-  const t = ac.currentTime;
-  chain(noise(0.25), [filter('highpass', 900)], (g) => {
+  const t = ac.currentTime + 0.01;
+  chain(noise(0.15), [filter('bandpass', 2600, 0.6)], (g) => {
     g.setValueAtTime(0.0001, t);
-    g.exponentialRampToValueAtTime(0.7 * power, t + 0.01);
-    g.exponentialRampToValueAtTime(0.0001, t + 0.22);
+    g.exponentialRampToValueAtTime(0.9 * power, t + 0.004);
+    g.exponentialRampToValueAtTime(0.0001, t + 0.13);
   }).start(t);
-  chain(noise(3.2, true), [filter('lowpass', 160)], (g) => {
+  for (const [at, v] of [[0.1, 0.45], [0.2, 0.3], [0.3, 0.2]]) {
+    chain(noise(0.08), [filter('bandpass', 1800, 0.7)], (g) => {
+      g.setValueAtTime(0.0001, t + at);
+      g.exponentialRampToValueAtTime(v * power, t + at + 0.004);
+      g.exponentialRampToValueAtTime(0.0001, t + at + 0.07);
+    }).start(t + at);
+  }
+  chain(noise(1.9, true), [filter('lowpass', 220)], (g) => {
     g.setValueAtTime(0.0001, t);
-    g.exponentialRampToValueAtTime(1.4 * power, t + 0.08);
-    g.setValueAtTime(1.1 * power, t + 0.5);
-    g.exponentialRampToValueAtTime(0.9 * power, t + 0.9);
-    g.exponentialRampToValueAtTime(0.0001, t + 3.1);
-  }).start(t + 0.03);
+    g.exponentialRampToValueAtTime(1.3 * power, t + 0.05);
+    g.exponentialRampToValueAtTime(0.7 * power, t + 0.45);
+    g.exponentialRampToValueAtTime(0.0001, t + 1.75);
+  }).start(t);
 }
 
 /** Glass breaking: a burst of noise and bright pings falling away. */

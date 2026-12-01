@@ -12,6 +12,9 @@ html[data-variant='red'] {
   --card-shadow: 12px 12px 0 #0A0A0C;
   --slide-bg: var(--bg);
   --h2: clamp(52px, 6.6vw, 132px);
+  /* a black sticker outline: the red thumb would vanish into the red page */
+  --logo-filter: drop-shadow(1.5px 0 0 #0A0A0C) drop-shadow(-1.5px 0 0 #0A0A0C) drop-shadow(0 1.5px 0 #0A0A0C) drop-shadow(0 -1.5px 0 #0A0A0C) drop-shadow(3px 3px 0 #0A0A0C);
+  --logo-filter-big: drop-shadow(3px 0 0 #0A0A0C) drop-shadow(-3px 0 0 #0A0A0C) drop-shadow(0 3px 0 #0A0A0C) drop-shadow(0 -3px 0 #0A0A0C) drop-shadow(10px 10px 0 #0A0A0C);
 }
 /* giant chapter word behind every slide, cropped off the bottom-left */
 [data-variant='red'] .slide[data-chapter]::before {
@@ -34,9 +37,8 @@ html[data-variant='red'] {
 [data-variant='red'] .faces li:nth-child(even) img, [data-variant='red'] .game-cards li:nth-child(even) img, [data-variant='red'] .step:nth-child(even) .frame { rotate: 1.5deg; }
 [data-variant='red'] .cards li { background: #0A0A0C; box-shadow: none; }
 [data-variant='red'] .faces b { margin-top: 8px; }
-[data-variant='red'] .faces-small img { max-height: 11vh; }
 [data-variant='red'] .cards .no-photo { background: #D9141E; }
-[data-variant='red'] .points, [data-variant='red'] .sound-btn { background: #0A0A0C; box-shadow: none; border-radius: 0; }
+[data-variant='red'] .sound-btn { background: #0A0A0C; box-shadow: none; border-radius: 0; }
 [data-variant='red'] .glass-hint { background: #0A0A0C; box-shadow: 8px 8px 0 #fff; }
 [data-variant='red'] .glass-hint::after { box-shadow: 0 0 0 2px #fff; }
 [data-variant='red'] .venues .tag, [data-variant='red'] .g-play, [data-variant='red'] .ph-deck { box-shadow: 4px 4px 0 #fff; }
@@ -45,5 +47,7 @@ html[data-variant='red'] {
 [data-variant='red'] .inf-frames i { border-color: #fff; box-shadow: none; }
 [data-variant='red'] .progress { height: 4px; background: #0A0A0C; }
 [data-variant='red'] .nav a.is-active { box-shadow: 0 3px 0 #0A0A0C; }
-[data-variant='red'] .reach, [data-variant='red'] .g-score, [data-variant='red'] .close-points b, [data-variant='red'] .g-result b { color: #0A0A0C; }
-[data-variant='red'] .points-fly { color: #fff; text-shadow: 3px 3px 0 #0A0A0C; }
+[data-variant='red'] .reach, [data-variant='red'] .g-score, [data-variant='red'] .g-result b { color: #0A0A0C; }
+/* room under the tilted, hard-shadowed cards; letterbox in black */
+[data-variant='red'] .step h3, [data-variant='red'] .game-cards b { margin-top: 12px; }
+[data-variant='red'] .game-cards img { background: #0A0A0C; }

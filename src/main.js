@@ -4,7 +4,6 @@ import '@fontsource/inter/800.css';
 import './styles/base.css';
 
 import * as deck from './deck.js';
-import * as points from './points.js';
 import * as slides from './sections/slides.js';
 import { venues, hosts, mainActs, performers, creators, fmtFollowers } from './data/content.js';
 
@@ -37,13 +36,8 @@ async function start() {
   document.querySelectorAll('[data-list]').forEach((ul) => (ul.innerHTML = lists[ul.dataset.list]()));
   const [, { default: v }] = await LOOKS[look]();
   await document.fonts.ready;
-  Object.assign(deck.config, { name: v.name, enter: v.enter, strike: v.strike, bolt: v.bolt, arrive: points.arrive });
+  Object.assign(deck.config, { name: v.name, enter: v.enter, strike: v.strike, bolt: v.bolt });
 
-  let resumed = false;
-  try {
-    resumed = !!sessionStorage.getItem('resume');
-  } catch {}
-  points.load(resumed);
   deck.config.switchVariant = () => {
     try {
       sessionStorage.setItem('resume', window.deck.state.id);

@@ -1,5 +1,5 @@
 import { strike as sky } from '../lightning.js';
-import { thunder, zap, cue } from '../sound.js';
+import { zap, cue } from '../sound.js';
 import { reduced } from '../deck.js';
 
 /** Steel Warehouse: industrial. Panels slide in on rails and flicker on like strip lights; openers buzz with a neon bolt. */
@@ -16,7 +16,7 @@ export default {
   },
   strike(tl, el) {
     if (reduced) return;
-    cue(tl, () => (sky(bolt), zap(), thunder(0.5)), 0.05);
+    cue(tl, () => (zap(), sky(bolt, { sound: 0.5 })), 0.05);
     tl.fromTo(el, { opacity: 0.25 }, { opacity: 1, duration: 0.5, ease: flicker }, 0)
       .fromTo('.flash', { opacity: 0 }, { opacity: 0.35, duration: 0.05, yoyo: true, repeat: 1 }, 0.05);
   },

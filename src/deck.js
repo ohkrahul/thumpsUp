@@ -22,7 +22,7 @@ const slides = [...document.querySelectorAll('main > .slide')];
 const builds = new Map();
 
 /** Filled in by the variant (src/variants/*.js) and main.js: how [data-reveal] content enters, the chapter-opener
- * strike on slides marked data-strike, and hooks for points and the variant switch. */
+ * strike on slides marked data-strike, and the variant switch. */
 export const config = {
   name: '',
   enter: (tl, els, pos = 0) => tl.from(els, { y: 40, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.08 }, pos),

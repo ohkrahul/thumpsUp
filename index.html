@@ -14,7 +14,7 @@
   <div class="flash" aria-hidden="true"></div>
 
   <header class="site-header" id="site-header">
-    <a class="logo" href="#open" aria-label="Thunder Land, back to the start"><b>Thums Up</b><span>Thunder Land</span></a>
+    <a class="logo" href="#open" aria-label="Thums Up Thunder Land, back to the start"><img src="/img/thums-up-logo.webp" alt="" /><span>Thunder Land</span></a>
     <nav class="nav" id="chapters" aria-label="Chapters">
       <a href="#invite">Invite</a>
       <a href="#prebuzz">Pre-buzz</a>
@@ -27,7 +27,6 @@
     </nav>
     <p class="chapter-label label" aria-live="polite"></p>
     <div class="hdr-tools">
-      <p class="points" title="Thunder Points: your wristband"><span class="points-n">0</span><span class="label">Thunder Points</span></p>
       <button class="sound-btn" type="button" aria-pressed="true" aria-label="Sound on"><i></i><i></i><i></i></button>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="chapters">Menu</button>
     </div>
@@ -38,7 +37,8 @@
     <!-- 0 · BREAK THE GLASS (deck 1, 4) -->
     <section id="open" class="slide open" data-label="Break the glass" data-chapter="">
       <div class="open-behind">
-        <p class="open-eyebrow label">Thums Up presents</p>
+        <img class="open-logo" src="/img/thums-up-logo.webp" alt="Thums Up" />
+        <p class="open-eyebrow label">presents</p>
         <h1 class="open-title"><span>Thunder</span><span>Land</span></h1>
         <p class="open-sub label">The launch event</p>
       </div>
@@ -70,7 +70,7 @@
     </section>
 
     <!-- 2 · PR KIT, OPTION 1 (deck 3–5) -->
-    <section id="invite" class="slide invite split" data-strike data-zone data-label="PR kit · option 1" data-chapter="PR kit for creators">
+    <section id="invite" class="slide invite split" data-strike data-label="PR kit · option 1" data-chapter="PR kit for creators">
       <div class="slide-head">
         <p class="label" data-reveal>PR kit / invite for creators · Option 1</p>
         <h2 data-reveal>Break the glass. Taste the&nbsp;thunder.</h2>
@@ -93,16 +93,19 @@
         <p class="label" data-reveal>Option 2</p>
         <h2 data-reveal>Chase the thunder.</h2>
         <p class="lede" data-reveal>The thunder is closer than you think.</p>
+        <p class="lede" data-reveal>Plus the crate: Thums Up Thunderland, in navy or black.</p>
       </div>
       <div class="trio">
-        <figure class="zoomable t-main" data-reveal><div class="frame"><img src="/img/kit-option2.webp" alt="Glowing kit shaped like the Thums Up thumb: bottle, plasma ball, cap and NFC wristband" /></div></figure>
-        <figure class="zoomable" data-reveal><div class="frame"><img src="/img/kit-crate-a.webp" alt="Navy ammo-style crate: Thums Up Thunderland, caution high voltage event" /></div><figcaption>The crate, in navy</figcaption></figure>
-        <figure class="zoomable" data-reveal><div class="frame"><img src="/img/kit-crate-b.webp" alt="Black crate version of the Thums Up Thunderland kit" /></div><figcaption>…and in black</figcaption></figure>
+        <figure class="zoomable t-main" data-reveal><div class="frame" style="--ar:1.5"><img src="/img/kit-option2.webp" alt="Glowing kit shaped like the Thums Up thumb: bottle, plasma ball, cap and NFC wristband" /></div></figure>
+        <div class="t-side">
+          <figure class="zoomable" data-reveal><div class="frame" style="--ar:1.43"><img src="/img/kit-crate-a.webp" alt="Navy ammo-style crate: Thums Up Thunderland, caution high voltage event" /></div></figure>
+          <figure class="zoomable" data-reveal><div class="frame" style="--ar:1.778"><img src="/img/kit-crate-b.webp" alt="Black crate version of the Thums Up Thunderland kit" /></div></figure>
+        </div>
       </div>
     </section>
 
     <!-- 4 · SOCIAL PRE-BUZZ (deck 8, 9, 11, 12) -->
-    <section id="prebuzz" class="slide prebuzz" data-strike data-zone data-label="Social pre-buzz" data-chapter="Social pre-buzz">
+    <section id="prebuzz" class="slide prebuzz" data-strike data-label="Social pre-buzz" data-chapter="Social pre-buzz">
       <div class="slide-head">
         <p class="label" data-reveal>Social pre-buzz</p>
         <h2 data-reveal>Iconic ads, painted on the&nbsp;city.</h2>
@@ -116,7 +119,6 @@
         <figure data-reveal><video src="/video/reel-truck.mp4" poster="/video/reel-truck.webp" muted loop playsinline preload="none"></video><figcaption>Mooz · tempo graffiti</figcaption></figure>
         <figure data-reveal><video src="/video/reel-building.mp4" poster="/video/reel-building.webp" muted loop playsinline preload="none"></video><figcaption>Mooz · building graffiti</figcaption></figure>
       </div>
-      <button class="hbolt" type="button" style="--x:93%;--y:88%" aria-label="Hidden thunderbolt"></button>
     </section>
 
     <!-- 5 · THE MURALS (deck 10) -->
@@ -130,33 +132,31 @@
     </section>
 
     <!-- 6 · VENUE (deck 13–15) -->
-    <section id="venue" class="slide venue split" data-strike data-zone data-label="Venue" data-chapter="Event venue">
+    <section id="venue" class="slide venue split" data-strike data-label="Venue" data-chapter="Event venue">
       <div class="slide-head">
         <p class="label" data-reveal>Event venue recommendations</p>
         <h2 data-reveal>Locations in Mumbai.</h2>
         <ol class="venues" data-list="venues"></ol>
       </div>
       <figure class="zoomable venue-ref" data-reveal><div class="frame"><img src="/img/venue-warehouse.webp" alt="Warehouse venue reference: Chase the thunder and Taste the thunder neon signs over a crowd" /></div><figcaption>Venue setup reference: warehouse theme</figcaption></figure>
-      <button class="hbolt" type="button" style="--x:47%;--y:14%" aria-label="Hidden thunderbolt"></button>
     </section>
 
     <!-- 7 · ENTRY (deck 16–20) -->
-    <section id="entry" class="slide entry" data-strike data-zone data-label="Entry experience" data-chapter="Entry experience">
+    <section id="entry" class="slide entry" data-strike data-label="Entry experience" data-chapter="Entry experience">
       <div class="slide-head">
         <p class="label" data-reveal>Entry experience &amp; activity</p>
         <h2 data-reveal>Walk in. Get charged.</h2>
       </div>
       <ol class="steps">
-        <li class="step zoomable"><div class="frame"><img src="/img/entry-tunnel-blue.webp" alt="Entry tunnel of lightning arches under the Thums Up logo" /></div><h3>The entry</h3><p>Guests walk in through a tunnel of thunder.</p></li>
-        <li class="step zoomable"><div class="frame"><img src="/img/entry-wristband.webp" alt="NFC wristband reading Chase the thunder beside a Tap your wristband check-in sign" /></div><h3>Check-in</h3><p>Each guest gets an NFC wristband (or a QR pass) at check-in. It tracks their <b>Thunder Points</b> across every activity.</p></li>
-        <li class="step zoomable"><div class="frame"><img src="/img/entry-cooler.webp" alt="Fog-covered Thums Up ice box full of bottles" /></div><h3>Welcome drink</h3><p>Served ice-cold, straight from a fog-covered Thums Up Ice Box with dry ice. Multiple placements across the venue.</p></li>
-        <li class="step zoomable"><div class="frame"><img src="/img/entry-bolt-hunt.webp" alt="Phone scanning a hidden thunderbolt: Thunder found, plus 100 points" /></div><h3>Thunderbolt hunt</h3><p>Guests spot and scan hidden thunderbolts across the venue to earn points.</p></li>
+        <li class="step zoomable" style="--ar:0.962"><div class="frame"><img src="/img/entry-tunnel-blue.webp" alt="Entry tunnel of lightning arches under the Thums Up logo" /></div><h3>The entry</h3><p>Guests walk in through a tunnel of thunder.</p></li>
+        <li class="step zoomable" style="--ar:1.5"><div class="frame"><img src="/img/entry-wristband.webp" alt="NFC wristband reading Chase the thunder beside a Tap your wristband check-in sign" /></div><h3>Check-in</h3><p>Each guest gets an NFC wristband (or a QR pass) at check-in. It tracks their <b>Thunder Points</b> across every activity.</p></li>
+        <li class="step zoomable" style="--ar:1.777"><div class="frame"><img src="/img/entry-cooler.webp" alt="Fog-covered Thums Up ice box full of bottles" /></div><h3>Welcome drink</h3><p>Served ice-cold, straight from a fog-covered Thums Up Ice Box with dry ice. Multiple placements across the venue.</p></li>
+        <li class="step zoomable" style="--ar:1.5"><div class="frame"><img src="/img/entry-bolt-hunt.webp" alt="Phone scanning a hidden thunderbolt: Thunder found, plus 100 points" /></div><h3>Thunderbolt hunt</h3><p>Guests spot and scan hidden thunderbolts across the venue to earn points.</p></li>
       </ol>
-      <p class="hunt-hint label">Psst: there are hidden thunderbolts in this pitch too.</p>
     </section>
 
     <!-- 8 · BE THE THUNDER (deck 21–22) -->
-    <section id="coil" class="slide coil" data-strike data-zone data-label="Hero installation: tesla coil" data-chapter="Hero installation">
+    <section id="coil" class="slide coil" data-strike data-label="Hero installation: tesla coil" data-chapter="Hero installation">
       <div class="slide-head">
         <p class="label" data-reveal>Hero installation · tesla coil</p>
         <h2 class="coil-title" data-reveal>Be the thunder.</h2>
@@ -169,7 +169,7 @@
     </section>
 
     <!-- 9 · MORPHING (deck 23) -->
-    <section id="morph" class="slide morph" data-zone data-label="Morphing: social asset" data-chapter="Tech innovation">
+    <section id="morph" class="slide morph" data-label="Morphing: social asset" data-chapter="Tech innovation">
       <div class="slide-head">
         <p class="label" data-reveal>Tech innovation · feature in the ad</p>
         <h2 data-reveal>Main asset for attendees’ socials: morphing.</h2>
@@ -181,7 +181,7 @@
     </section>
 
     <!-- 10 · MASTER FILM (deck 24) -->
-    <section id="film" class="slide film split" data-strike data-zone data-label="Master film launch" data-chapter="Master film reveal">
+    <section id="film" class="slide film split" data-strike data-label="Master film launch" data-chapter="Master film reveal">
       <div class="slide-head">
         <p class="label" data-reveal>Master film reveal</p>
         <h2 data-reveal>Master film launch.</h2>
@@ -191,7 +191,7 @@
     </section>
 
     <!-- 11 · PERFORMANCES (deck 25–26) -->
-    <section id="performances" class="slide performances" data-strike data-zone data-label="Performances" data-chapter="Performances">
+    <section id="performances" class="slide performances" data-strike data-label="Performances" data-chapter="Performances">
       <div class="slide-head">
         <p class="label" data-reveal>Entertainment · performances</p>
         <h2 data-reveal>Performances.</h2>
@@ -202,11 +202,10 @@
         <li data-reveal><img src="/img/perf-dvk.webp" alt="" /><b>DVK</b><small>Divyansh Kacholia</small></li>
         <li data-reveal><img src="/img/perf-honey-singh.webp" alt="" /><b>Yo Yo Honey Singh</b></li>
       </ul>
-      <button class="hbolt" type="button" style="--x:6%;--y:86%" aria-label="Hidden thunderbolt"></button>
     </section>
 
     <!-- 12 · GAMES OVERVIEW (deck 27) -->
-    <section id="games" class="slide games" data-strike data-zone data-label="Other activations" data-chapter="Other activations">
+    <section id="games" class="slide games" data-strike data-label="Other activations" data-chapter="Other activations">
       <div class="slide-head">
         <p class="label" data-reveal>Other activities · games</p>
         <h2 data-reveal>Five ways to chase the&nbsp;thunder.</h2>
@@ -221,7 +220,7 @@
     </section>
 
     <!-- 13 · FLOOR IS THUNDER, PLAYABLE (deck 30) -->
-    <section id="floor" class="slide floor split" data-zone data-label="Floor Is Thunder (playable)" data-chapter="Other activations">
+    <section id="floor" class="slide floor split" data-label="Floor Is Thunder (playable)" data-chapter="Other activations">
       <div class="slide-head">
         <p class="label" data-reveal>Activation · play it now</p>
         <h2 data-reveal>Floor Is Thunder.</h2>
@@ -280,7 +279,7 @@
     </section>
 
     <!-- 16 · INFINITE THUNDER WALL (deck 33–34) -->
-    <section id="photo" class="slide photo split" data-strike data-zone data-label="Photo op: Infinite Thunder Wall" data-chapter="Photo op">
+    <section id="photo" class="slide photo split" data-strike data-label="Photo op: Infinite Thunder Wall" data-chapter="Photo op">
       <div class="slide-head">
         <p class="label" data-reveal>Photo op</p>
         <h2 data-reveal>The Infinite Thunder&nbsp;Wall.</h2>
@@ -293,7 +292,7 @@
     </section>
 
     <!-- 17 · RETURN GOODIES (deck 35–36) -->
-    <section id="goodies" class="slide goodies split" data-strike data-zone data-label="Return goodies" data-chapter="Return goodies">
+    <section id="goodies" class="slide goodies split" data-strike data-label="Return goodies" data-chapter="Return goodies">
       <div class="slide-head">
         <p class="label" data-reveal>Return goodies</p>
         <h2 data-reveal>Take the thunder home.</h2>
@@ -302,23 +301,25 @@
         <figure class="zoomable tilt-l" data-reveal><div class="frame"><img src="/img/goodies-box.webp" alt="Return goodies box: bomber jacket, Thums Up bottles and a can; lid reads Break the glass, taste the thunder" /></div></figure>
         <figure class="zoomable tilt-r" data-reveal><div class="frame"><img src="/img/goodies-jackets.webp" alt="Two black jackets with lightning print and Chase the thunder on the back" /></div></figure>
       </div>
-      <button class="hbolt" type="button" style="--x:50%;--y:90%" aria-label="Hidden thunderbolt"></button>
     </section>
 
     <!-- 18 · HOSTS + PERFORMERS (deck 37–39) -->
-    <section id="lineup" class="slide lineup" data-strike data-zone data-label="Hosts + performers" data-chapter="Creator recommendations">
+    <section id="lineup" class="slide lineup" data-strike data-label="Hosts + performers" data-chapter="Creator recommendations">
       <div class="slide-head">
         <p class="label" data-reveal>Creator recommendations</p>
         <h2 data-reveal>Who brings the thunder.</h2>
       </div>
       <div class="lineup-grid">
-        <div class="group">
+        <div class="group g-hosts">
           <h3 class="label" data-reveal>Hosts</h3>
           <ul class="faces" data-list="hosts"></ul>
         </div>
-        <div class="group">
-          <h3 class="label" data-reveal>Recommended performers · main acts</h3>
-          <ul class="faces faces-main" data-list="mainActs"></ul>
+        <div class="group g-main">
+          <h3 class="label" data-reveal>Main acts</h3>
+          <ul class="faces" data-list="mainActs"></ul>
+        </div>
+        <div class="group g-perf">
+          <h3 class="label" data-reveal>Recommended performers</h3>
           <ul class="faces faces-small" data-list="performers"></ul>
         </div>
       </div>
@@ -331,14 +332,12 @@
         <h2 data-reveal><span class="reach">0</span> followers. One&nbsp;night.</h2>
       </div>
       <ul class="cards" data-list="creators"></ul>
-      <button class="hbolt" type="button" style="--x:96%;--y:12%" aria-label="Hidden thunderbolt"></button>
     </section>
 
     <!-- 20 · CLOSE -->
     <section id="close" class="slide close" data-strike data-label="Taste the thunder" data-chapter="">
-      <p class="label" data-reveal>Thums Up presents Thunder Land</p>
+      <img class="close-logo" src="/img/thums-up-logo.webp" alt="Thums Up" data-reveal />
       <h2 class="close-title" data-reveal>Taste the thunder.</h2>
-      <p class="close-points" data-reveal>You collected <b class="points-total">0</b> Thunder Points in this pitch.</p>
       <p class="label close-thanks" data-reveal>Thank you</p>
     </section>
   </main>

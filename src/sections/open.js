@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 import { config, next, reduced } from '../deck.js';
 import { strike as sky } from '../lightning.js';
-import { glass, thunder, cue } from '../sound.js';
+import { glass, cue } from '../sound.js';
 
 // Slide 0 · Break the glass (the creator invite's line). The title waits, blurred, behind a pane of glass.
 // First click: the glass cracks from the middle and shatters outward, thunder, and Thunder Land slams forward.
@@ -59,11 +59,10 @@ export function build(tl, el) {
     .from(hint, { opacity: 0, y: 20, duration: 0.8, ease: 'power3.out' }, 0.5)
     .addLabel('break', 1.3);
 
-  // Click: crack, shatter, thunder.
-  cue(tl, () => {
-    glass();
-    setTimeout(() => (thunder(1), reduced || sky({ ...config.bolt, forks: 5 }, { from: [cx + (Math.random() - 0.5) * W * 0.3, -20], to: [cx, cy] })), 140);
-  }, 'break');
+  // Click: crack, shatter, thunder. The cues sit just after the label: the label is where the intro stops, so a cue
+  // exactly on it would fire on arrival, before anyone has clicked.
+  cue(tl, glass, 'break+=0.01');
+  cue(tl, () => reduced || sky({ ...config.bolt, forks: 5 }, { from: [cx + (Math.random() - 0.5) * W * 0.3, -20], to: [cx, cy], sound: 1 }), 'break+=0.28');
   tl.to(hint, { opacity: 0, scale: 0.9, duration: 0.25 }, 'break')
     .to(lines, { strokeDashoffset: 0, duration: 0.14, ease: 'power2.in', stagger: 0.008 }, 'break')
     .set(pieces, { opacity: 1 }, 'break+=0.2')

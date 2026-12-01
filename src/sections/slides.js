@@ -11,15 +11,13 @@ import * as floor from './floor.js';
 const slides = [...document.querySelectorAll('main > .slide')];
 const indexOf = (hash) => slides.findIndex((s) => '#' + s.id === hash);
 
-/** Entry: the four steps arrive one click at a time; the wristband step lights up the points counter. */
+/** Entry: the four steps arrive one click at a time. */
 function entry(tl, el) {
   const steps = [...el.querySelectorAll('.step')];
   steps.forEach((s, i) => {
     if (i) tl.addLabel('step' + i, '>');
     config.enter(tl, [s], i ? 'step' + i : 0.4);
-    if (i === 1) tl.fromTo('.points', { scale: 1 }, { keyframes: { scale: [1.35, 1, 1.2, 1] }, duration: 1, immediateRender: false }, 'step1+=0.3');
   });
-  tl.from(el.querySelector('.hunt-hint'), { opacity: 0, y: 10, duration: 0.6 }, '>');
 }
 
 /** Creators: the combined following counts up. */
