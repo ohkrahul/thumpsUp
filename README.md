@@ -1,6 +1,7 @@
 # Thums Up presents Thunder Land: pitch site
 
-One pitch, three looks. Built from `D:\ecco\Thums Up Launch Event.pptx`. Local only (no GitHub, no Vercel).
+One pitch, three looks. Built from `D:\ecco\Thums Up Launch Event.pptx`.
+Live: https://thums-up-thunder-land.vercel.app/storm · /red · /steel (a push to `main` redeploys).
 
 ```
 npm run dev              # http://localhost:5173/storm (this session runs it on :5180)  ·  /red  ·  /steel
