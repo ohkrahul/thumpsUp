@@ -3,3 +3,6 @@ dist/
 shots/
 scripts/_*.mjs
 *.log
+
+.vercel
+.env*
