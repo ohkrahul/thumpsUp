@@ -19,13 +19,9 @@ export const hosts = [
   { name: 'Erika Packard', handle: 'erikapackard', img: 'host-erika-packard', followers: 0.368, er: 0.4, views: '127.5K' },
 ];
 
-// set 1: the creators added in December (deck 60–62, then 68–69), set 2: the earlier list (deck 64–67)
+// set 1: the creators added in December (deck 65, then 71–72), set 2: the earlier list (deck 67–70). The team took out
+// Suhana Khan, Vedang Raina, Khushi Kapoor, Shanaya Kapoor and Abhay Verma (the first five, deck 63–64) on review.
 export const creators = [
-  { set: 1, name: 'Suhana Khan', handle: 'suhanakhan2', img: 'cr-suhana-khan', followers: 6.1, er: 4.1, views: '3.8M' },
-  { set: 1, name: 'Vedang Raina', handle: 'vedangraina', img: 'cr-vedang-raina', followers: 1.1, er: 4.2, views: '1.3M' },
-  { set: 1, name: 'Khushi Kapoor', handle: 'khushikapoor', img: 'cr-khushi-kapoor', followers: 1.9, er: 2.6, views: '900K' },
-  { set: 1, name: 'Shanaya Kapoor', handle: 'shanayakapoor02', img: 'cr-shanaya-kapoor', followers: 2.8, er: 2.6, views: '703K' },
-  { set: 1, name: 'Abhay Verma', handle: 'verma.abhay_', img: 'cr-abhay-verma', followers: 1.6, er: 3.9, views: '1M' },
   { set: 1, name: 'Mumbaiker Nikhil', handle: 'nikkkhil', img: 'cr-mumbaiker-nikhil', followers: 1.3, er: 1.9, views: '534K' },
   { set: 1, name: 'Funcho (Dhruv & Shyam)', handle: 'funcho', img: 'cr-funcho', followers: 2.7, er: 2, views: '1.6M' },
   { set: 1, name: 'Abhimanyu', handle: 'abhimanyud', img: 'cr-abhimanyu', followers: 0.27, er: 1.3, views: '99.6K' },
@@ -89,4 +85,5 @@ export const runOfShow = [
   [2, 4, '9:45 – 10:00 PM', 'Photo Op with Celebrities and catch up while DJ Plays', ''],
 ].map(([part, phase, time, segment, detail]) => ({ part, phase, time, segment, detail }));
 
+export const sumFollowers = (list) => list.reduce((s, x) => s + (x.followers ?? 0), 0);
 export const fmtFollowers = (m) => (m >= 1 ? `${+m.toFixed(1)}M` : `${+(m * 1000).toFixed(1)}K`);

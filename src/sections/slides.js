@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { slide, go, config, scrollMode } from '../deck.js';
 import { hoverZoom } from '../zoom.js';
+import { fmtFollowers } from '../data/content.js';
 import { ding, cue } from '../sound.js';
 import * as open from './open.js';
 import * as coil from './coil.js';
@@ -16,6 +17,15 @@ function steps(tl, el) {
   [...el.querySelectorAll('.step, .reward')].forEach((s, i) => {
     if (i) tl.addLabel('step' + i, '>');
     config.enter(tl, [s], i ? 'step' + i : 0.4);
+  });
+}
+
+/** Creators: the combined following (data-total, set by main.js) counts up. */
+function reach(tl, el) {
+  el.querySelectorAll('.reach').forEach((out) => {
+    const roll = { v: 0 };
+    out.textContent = fmtFollowers(0);
+    tl.to(roll, { v: +out.dataset.total, duration: 1.6, ease: 'power2.out', onUpdate: () => (out.textContent = fmtFollowers(roll.v)) }, 0.4);
   });
 }
 
@@ -68,7 +78,7 @@ function morph(tl, el) {
   return () => ctl.abort();
 }
 
-const own = { open: open.build, morph, reveal: grandReveal, coil: coil.build, floor: floor.build, entry: steps, rewards: steps, push, photo };
+const own = { open: open.build, morph, reveal: grandReveal, coil: coil.build, floor: floor.build, entry: steps, rewards: steps, creators: reach, push, photo };
 
 /** Videos run only while their slide is on; a long reel loads only when its slide is near. */
 function videos(tl, el) {
