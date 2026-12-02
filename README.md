@@ -1,6 +1,6 @@
 # Thums Up presents Thunder Land: pitch site
 
-One pitch, three looks. Built from `D:\ecco\Thums Up Launch Event (1).pptx` (the team's SharePoint deck, downloaded 2 Dec).
+One pitch, three looks. Built from `D:\ecco\Thums Up Launch Event (3).pptx` (the team's SharePoint deck, third download of 2 Dec).
 Live: https://thums-up-thunder-land.vercel.app/storm · /red · /steel (a push to `main` redeploys).
 
 ```

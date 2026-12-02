@@ -31,7 +31,7 @@ html[data-variant='red'] {
 [data-variant='red'] .coil-title { font-size: clamp(60px, 6.8vw, 150px); }
 /* two-column slides: the poster size would run under the pictures */
 [data-variant='red'] .split h2, [data-variant='red'] .invite-2 h2, [data-variant='red'] .murals h2, [data-variant='red'] .prebuzz h2, [data-variant='red'] .lineup h2,
-[data-variant='red'] .amplify h2, [data-variant='red'] .perfs h2, [data-variant='red'] .rewards h2, [data-variant='red'] .mural-spots h2, [data-variant='red'] .creators h2 { font-size: clamp(40px, 4.6vw, 100px); }
+[data-variant='red'] .perfs h2, [data-variant='red'] .rewards h2, [data-variant='red'] .reveal h2, [data-variant='red'] .video-partners h2, [data-variant='red'] .mural-spots h2, [data-variant='red'] .creators h2 { font-size: clamp(40px, 4.6vw, 100px); }
 /* sticker cards: alternating tilt */
 [data-variant='red'] .faces li:nth-child(odd) img, [data-variant='red'] .game-cards li:nth-child(odd) img, [data-variant='red'] .step:nth-child(odd) .frame { rotate: -2deg; }
 [data-variant='red'] .faces li:nth-child(even) img, [data-variant='red'] .game-cards li:nth-child(even) img, [data-variant='red'] .step:nth-child(even) .frame { rotate: 1.5deg; }
@@ -53,4 +53,6 @@ html[data-variant='red'] {
 [data-variant='red'] .game-cards img { background: #0A0A0C; }
 /* the dark-red media slides: black labels would sink into the background */
 [data-variant='red'] .two-acts .notes dt { color: #fff; opacity: 0.7; }
-[data-variant='red'] .morph h2 { font-size: clamp(26px, 2.6vw, 52px); } /* one line: the row below holds three pieces */
+[data-variant='red'] .morph h2 { font-size: clamp(26px, 2.6vw, 52px); }
+[data-variant='red'] .dress h2 { font-size: clamp(48px, 5.6vw, 120px); } /* one line: the row below holds three pieces */
+[data-variant='red'] .split.wide-right h2 { font-size: clamp(28px, 2.6vw, 60px); } /* the wide face in the narrow column */

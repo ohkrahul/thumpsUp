@@ -6,7 +6,7 @@
 import { chromium } from 'playwright-core';
 
 const URL = process.env.URL || 'http://localhost:4174';
-const LOOKS = ['storm', 'red', 'steel'];
+const LOOKS = (process.env.LOOKS || 'storm,red,steel').split(','); // LOOKS=storm for a quick pass: all three share the same scripts
 const fails = [];
 const browser = await chromium.launch({ channel: process.env.CHANNEL || 'msedge' });
 
@@ -14,9 +14,11 @@ async function open(look, viewport, extra = {}) {
   const page = await browser.newPage({ viewport, ...extra });
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
-  page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
-  page.on('requestfailed', (r) => !/ERR_ABORTED/.test(r.failure()?.errorText) && errs.push(`request failed ${r.url()}`));
-  page.on('response', (r) => r.status() >= 400 && errs.push(`HTTP ${r.status()} ${r.url()}`));
+  // our own page only: the embedded Instagram / YouTube players log and fetch things we don't control
+  const ours = (u) => !u || u.startsWith(URL);
+  page.on('console', (m) => m.type() === 'error' && ours(m.location()?.url) && errs.push(m.text()));
+  page.on('requestfailed', (r) => ours(r.url()) && !/ERR_ABORTED/.test(r.failure()?.errorText) && errs.push(`request failed ${r.url()}`));
+  page.on('response', (r) => ours(r.url()) && r.status() >= 400 && errs.push(`HTTP ${r.status()} ${r.url()}`));
   await page.goto(`${URL}/${look}?present`, { waitUntil: 'domcontentloaded', timeout: 90000 });
   await page.waitForSelector('html.is-ready', { timeout: 90000 });
   return { page, errs };

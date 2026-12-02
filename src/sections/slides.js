@@ -20,7 +20,7 @@ function steps(tl, el) {
   });
 }
 
-/** Creators, amplification: each combined following (data-total, set by main.js) counts up. */
+/** Creators: the combined following (data-total, set by main.js) counts up. */
 function reach(tl, el) {
   el.querySelectorAll('.reach').forEach((out) => {
     const roll = { v: 0 };
@@ -53,6 +53,23 @@ function photo(tl, el) {
   return () => ctl.abort();
 }
 
+/** The grand reveal: four moments in the arena, one per click: the picture crossfades and its step lights up. */
+function grandReveal(tl, el) {
+  if (scrollMode) return; // the phone page shows all four
+  const shots = [...el.querySelectorAll('.reveal-shots img')];
+  const steps = [...el.querySelectorAll('.reveal-steps li')];
+  gsap.set(shots.slice(1), { opacity: 0 });
+  gsap.set(steps.slice(1), { opacity: 0.3 });
+  steps.forEach((step, i) => {
+    if (!i) return;
+    const at = 'moment' + i;
+    tl.addLabel(at, i === 1 ? tl.duration() : '>') // the first stop waits for the whole entrance (and a chapter strike)
+      .to(shots[i], { opacity: 1, duration: 0.8, ease: 'power2.out' }, at) // stacked in order, so each covers the last
+      .to(steps[i - 1], { opacity: 0.3, duration: 0.4 }, at)
+      .to(step, { opacity: 1, duration: 0.4 }, at);
+  });
+}
+
 /** Morphing: if the prompt ever has to scroll (an odd screen shape), the wheel scrolls it instead of changing slide. */
 function morph(tl, el) {
   const box = el.querySelector('.prompt-text');
@@ -61,7 +78,7 @@ function morph(tl, el) {
   return () => ctl.abort();
 }
 
-const own = { open: open.build, morph, coil: coil.build, floor: floor.build, entry: steps, rewards: steps, creators: reach, amplify: reach, push, photo };
+const own = { open: open.build, morph, reveal: grandReveal, coil: coil.build, floor: floor.build, entry: steps, rewards: steps, creators: reach, push, photo };
 
 /** Videos run only while their slide is on; a long reel loads only when its slide is near. */
 function videos(tl, el) {
