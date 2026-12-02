@@ -343,7 +343,6 @@ figcaption { margin-top: 10px; font-size: 13px; color: var(--text-2); }
 .stats { display: flex; gap: 12px; margin-top: 6px; font-size: 10px; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.06em; }
 .stats span { display: grid; }
 .stats i { font-style: normal; font-family: var(--font-display); font-size: 17px; letter-spacing: 0; text-transform: none; color: var(--text); line-height: 1.1; }
-.reach { color: var(--bolt); }
 
 /* ---------- Video partners: an Instagram reel and a YouTube film, one height, playing in place ---------- */
 /* the row takes the height left under the heading (however many lines it runs to); --h, the players' height, fits

@@ -47,7 +47,7 @@ html[data-variant='red'] {
 [data-variant='red'] .inf-frames i { border-color: #fff; box-shadow: none; }
 [data-variant='red'] .progress { height: 4px; background: #0A0A0C; }
 [data-variant='red'] .nav a.is-active { box-shadow: 0 3px 0 #0A0A0C; }
-[data-variant='red'] .reach, [data-variant='red'] .g-score, [data-variant='red'] .g-result b { color: #0A0A0C; }
+[data-variant='red'] .g-score, [data-variant='red'] .g-result b { color: #0A0A0C; }
 /* room under the tilted, hard-shadowed cards; letterbox in black */
 [data-variant='red'] .step h3, [data-variant='red'] .game-cards b { margin-top: 12px; }
 [data-variant='red'] .game-cards img { background: #0A0A0C; }

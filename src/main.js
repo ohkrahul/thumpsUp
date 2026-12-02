@@ -5,7 +5,7 @@ import './styles/base.css';
 
 import * as deck from './deck.js';
 import * as slides from './sections/slides.js';
-import { venues, hosts, creators, pushes, phases, runOfShow, sumFollowers, fmtFollowers } from './data/content.js';
+import { venues, hosts, creators, pushes, phases, runOfShow, fmtFollowers } from './data/content.js';
 
 // Three looks of one pitch: /storm, /red, /steel (or ?v=). Same slides and content; each look brings its own CSS
 // (palette, type, layout) and motion preset. T, or the look's name in the presenter bar, switches to the next one
@@ -41,11 +41,9 @@ const lists = {
   ros1: () => ros(1),
   ros2: () => ros(2),
 };
-const totals = { creators: sumFollowers(creators) };
 
 async function start() {
   document.querySelectorAll('[data-list]').forEach((ul) => (ul.innerHTML = lists[ul.dataset.list]()));
-  document.querySelectorAll('.reach[data-of]').forEach((r) => (r.dataset.total = totals[r.dataset.of]));
   const [, { default: v }] = await LOOKS[look]();
   await document.fonts.ready;
   Object.assign(deck.config, { name: v.name, enter: v.enter, strike: v.strike, bolt: v.bolt });

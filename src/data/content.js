@@ -89,5 +89,4 @@ export const runOfShow = [
   [2, 4, '9:45 – 10:00 PM', 'Photo Op with Celebrities and catch up while DJ Plays', ''],
 ].map(([part, phase, time, segment, detail]) => ({ part, phase, time, segment, detail }));
 
-export const sumFollowers = (list) => list.reduce((s, x) => s + (x.followers ?? 0), 0);
 export const fmtFollowers = (m) => (m >= 1 ? `${+m.toFixed(1)}M` : `${+(m * 1000).toFixed(1)}K`);
