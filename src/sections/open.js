@@ -3,7 +3,7 @@ import { config, next, reduced } from '../deck.js';
 import { strike as sky } from '../lightning.js';
 import { glass, cue } from '../sound.js';
 
-// Slide 0 · Break the glass (the creator invite's line). The title waits, blurred, behind a pane of glass.
+// Slide 0 · Break the glass (the creator invite's line). The deck's title slide waits, blurred, behind a pane of glass.
 // First click: the glass cracks from the middle and shatters outward, thunder, and Thunder Land slams forward.
 // The shatter is a build in the slide's timeline, so the clicker drives it and ← puts the glass back.
 
@@ -51,7 +51,6 @@ export function build(tl, el) {
   gsap.set(lines, { strokeDasharray: 1, strokeDashoffset: 1 });
   gsap.set(pieces, { opacity: 0 });
   gsap.set(behind, { filter: 'blur(12px)' }); // behind the glass until it breaks
-  gsap.set(el.querySelector('.open-sub'), { opacity: 0, y: 20 });
 
   // Arrive: the title glows through the glass, the hint pulses.
   tl.fromTo(behind, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out' }, 0)
@@ -77,8 +76,7 @@ export function build(tl, el) {
   });
   tl.fromTo(behind, { filter: 'blur(12px)' }, { filter: 'blur(0px)', duration: 0.5, immediateRender: false }, 'break+=0.2')
     .fromTo('.flash', { opacity: 0 }, { opacity: 0.7, duration: 0.07, yoyo: true, repeat: 1, ease: 'none', immediateRender: false }, 'break+=0.3')
-    .fromTo(behind.querySelector('.open-title'), { scale: 0.86 }, { scale: 1, duration: 0.9, ease: 'expo.out', immediateRender: false }, 'break+=0.25')
-    .to(el.querySelector('.open-sub'), { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 'break+=0.8');
+    .fromTo(behind.querySelector('.open-kv'), { scale: 1.08 }, { scale: 1, duration: 0.9, ease: 'expo.out', immediateRender: false }, 'break+=0.25');
 }
 
 export function init() {

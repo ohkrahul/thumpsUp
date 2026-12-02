@@ -27,11 +27,11 @@ html[data-variant='red'] {
 [data-variant='red'] .slide-head .label { justify-self: start; background: #0A0A0C; color: #fff; padding: 6px 12px; }
 [data-variant='red'] .lede, [data-variant='red'] .notes dd, [data-variant='red'] .step p, [data-variant='red'] .game-cards span { opacity: 1; font-weight: 500; }
 [data-variant='red'] .notes dt, [data-variant='red'] .journey a::before, [data-variant='red'] .step h3::before { color: #0A0A0C; }
-[data-variant='red'] .open-title { font-size: clamp(100px, 19vw, 360px); line-height: 0.8; letter-spacing: -0.06em; }
 [data-variant='red'] .close-title { font-size: clamp(80px, 11.5vw, 230px); }
 [data-variant='red'] .coil-title { font-size: clamp(60px, 6.8vw, 150px); }
 /* two-column slides: the poster size would run under the pictures */
-[data-variant='red'] .split h2, [data-variant='red'] .invite-2 h2, [data-variant='red'] .murals h2, [data-variant='red'] .prebuzz h2, [data-variant='red'] .lineup h2 { font-size: clamp(40px, 4.6vw, 100px); }
+[data-variant='red'] .split h2, [data-variant='red'] .invite-2 h2, [data-variant='red'] .murals h2, [data-variant='red'] .prebuzz h2, [data-variant='red'] .lineup h2,
+[data-variant='red'] .amplify h2, [data-variant='red'] .perfs h2, [data-variant='red'] .rewards h2, [data-variant='red'] .mural-spots h2, [data-variant='red'] .creators h2 { font-size: clamp(40px, 4.6vw, 100px); }
 /* sticker cards: alternating tilt */
 [data-variant='red'] .faces li:nth-child(odd) img, [data-variant='red'] .game-cards li:nth-child(odd) img, [data-variant='red'] .step:nth-child(odd) .frame { rotate: -2deg; }
 [data-variant='red'] .faces li:nth-child(even) img, [data-variant='red'] .game-cards li:nth-child(even) img, [data-variant='red'] .step:nth-child(even) .frame { rotate: 1.5deg; }
@@ -51,3 +51,6 @@ html[data-variant='red'] {
 /* room under the tilted, hard-shadowed cards; letterbox in black */
 [data-variant='red'] .step h3, [data-variant='red'] .game-cards b { margin-top: 12px; }
 [data-variant='red'] .game-cards img { background: #0A0A0C; }
+/* the dark-red media slides: black labels would sink into the background */
+[data-variant='red'] .two-acts .notes dt { color: #fff; opacity: 0.7; }
+[data-variant='red'] .morph h2 { font-size: clamp(26px, 2.6vw, 52px); } /* one line: the row below holds three pieces */
