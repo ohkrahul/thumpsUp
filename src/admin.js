@@ -4,7 +4,7 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/600.css';
 import './admin.css';
 
-const SITES = { main: 'Main pitch', mural: 'Mural link' };
+const SITES = { main: 'Main pitch', mural: 'Mural link', tsbi: 'TSBI Events' }; // tsbi: the Events & Activation credentials site (tsbi-events-activation.vercel.app)
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const dur = (ms) => {
@@ -91,7 +91,7 @@ async function detail(email) {
         <p class="a-note">Phone screenshots and screen recording can't be seen by any website, so they never show here.</p>
       </section>
       <section class="a-block"><h3>Pictures enlarged</h3>
-        ${d.zooms.filter((z) => !site || z.site === site).map((z) => `<p class="a-line a-zoom">${/^\/img\/[\w.-]+$/.test(z.src) ?`<img src="${esc(z.src)}" alt="" loading="lazy" />` : ''}<span>${esc(z.src?.split('/').pop())}</span><b>${dur(z.ms)}</b></p>`).join('') || '<p class="a-empty">None.</p>'}
+        ${d.zooms.filter((z) => !site || z.site === site).map((z) => `<p class="a-line a-zoom">${z.site !== 'tsbi' && /^\/img\/[\w.-]+$/.test(z.src) ?`<img src="${esc(z.src)}" alt="" loading="lazy" />` : ''}<span>${esc(z.src?.split('/').pop())}</span><b>${dur(z.ms)}</b></p>`).join('') || '<p class="a-empty">None.</p>'}
       </section>
     </div>
     <section class="a-block"><h3>Visits</h3>
