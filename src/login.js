@@ -28,40 +28,40 @@ const say = (text, good = false) => {
   $('message').classList.toggle('is-good', good);
 };
 
-function countdown() {
-  wait = 60;
+let timer = 0;
+function resendIn(seconds) {
+  clearInterval(timer);
+  wait = seconds;
   const b = $('resend');
-  b.disabled = true;
-  const t = setInterval(() => {
-    b.textContent = --wait > 0 ? `Send a new code (${wait}s)` : 'Send a new code';
-    if (wait <= 0) (clearInterval(t), (b.disabled = false));
-  }, 1000);
+  const show = () => ((b.disabled = wait > 0), (b.textContent = wait > 0 ? `Send a new code (${wait}s)` : 'Send a new code'));
+  show();
+  if (wait > 0) timer = setInterval(() => (--wait, show(), wait <= 0 && clearInterval(timer)), 1000);
 }
 
+// The code screen opens at once: the email takes seconds to arrive whatever the server does, so nobody waits on
+// Outlook here. If the send fails, the error shows on this screen and "Send a new code" is ready again.
 async function sendCode() {
-  await call('/api/login/send', { email });
   $('sent-to').textContent = email;
   $('email-form').hidden = true;
   $('code-form').hidden = false;
   $('code').value = '';
   $('code').focus();
-  countdown();
-  say('Code sent. It can take a minute to arrive; check spam too.', true);
+  resendIn(60);
+  say('Sending your code…', true);
+  try {
+    await call('/api/login/send', { email });
+    say('Code sent. It can take a minute to arrive; check spam too.', true);
+  } catch (err) {
+    say(err.message);
+    resendIn(0);
+  }
 }
 
 $('email-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   email = $('email').value.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Enter a valid email address.');
-  busy(e.target, true);
-  say('');
-  try {
-    await sendCode();
-  } catch (err) {
-    say(err.message);
-  } finally {
-    busy(e.target, false);
-  }
+  sendCode();
 });
 
 $('code-form').addEventListener('submit', async (e) => {
@@ -87,14 +87,7 @@ $('code').addEventListener('input', (e) => {
   if (e.target.value.length === 6) $('code-form').requestSubmit();
 });
 
-$('resend').addEventListener('click', async () => {
-  say('');
-  try {
-    await sendCode();
-  } catch (err) {
-    say(err.message);
-  }
-});
+$('resend').addEventListener('click', sendCode);
 
 $('change').addEventListener('click', () => {
   $('code-form').hidden = true;
