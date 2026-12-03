@@ -11,6 +11,10 @@
     {
       "source": "/admin",
       "destination": "/admin.html"
+    },
+    {
+      "source": "/logout",
+      "destination": "/api/logout"
     }
   ],
   "headers": [

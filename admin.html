@@ -15,17 +15,20 @@
       <h1>Who watched</h1>
       <p class="a-sub">Active time only: the clock runs while the tab is visible and the viewer moved, clicked, scrolled or typed in the last 2 minutes.</p>
     </div>
+    <div class="a-side">
+    <p class="a-me"><span id="me"></span> <a href="/logout">Log out</a></p>
     <div class="a-filters" role="group" aria-label="Site">
       <button type="button" data-site="" aria-pressed="true">All</button>
       <button type="button" data-site="main" aria-pressed="false">Main pitch</button>
       <button type="button" data-site="mural" aria-pressed="false">Mural link</button>
       <button type="button" id="refresh" class="a-ghost">Refresh</button>
     </div>
+    </div>
   </header>
   <section class="a-tiles" id="tiles" aria-label="Totals"></section>
   <section class="a-panel">
     <table class="a-table">
-      <thead><tr><th>Viewer</th><th>Site</th><th class="num">Visits</th><th class="num">Active time</th><th>Furthest slide</th><th class="num">Captures</th><th>Last device · place</th><th>Last seen</th></tr></thead>
+      <thead><tr><th>Viewer</th><th>Site</th><th class="num">Visits</th><th class="num">Active time</th><th class="num">Furthest slide</th><th class="num">Captures</th><th>Last device · place</th><th>Last seen</th></tr></thead>
       <tbody id="people"><tr><td colspan="8" class="a-empty">Loading…</td></tr></tbody>
     </table>
   </section>

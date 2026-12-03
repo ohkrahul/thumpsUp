@@ -54,7 +54,7 @@ function table() {
       <td>${esc(SITES[p.site] || p.site)}</td>
       <td class="num">${p.visits}</td>
       <td class="num">${dur(p.ms)}</td>
-      <td>${p.furthest ? `${p.furthest} / ${p.slides}` : '–'}</td>
+      <td class="num">${p.furthest ? `${p.furthest} / ${p.slides}` : '–'}</td>
       <td class="num">${p.captures ? `<span class="a-flag">${p.captures}</span>` : '0'}</td>
       <td>${esc(gear(p.last_visit))}<small>${esc(place(p.last_visit))}</small></td>
       <td>${ago(p.last_seen)}</td>
@@ -105,7 +105,9 @@ async function detail(email) {
 
 async function load() {
   try {
-    ({ people } = await get('/api/admin'));
+    const d = await get('/api/admin');
+    people = d.people;
+    $('me').textContent = `Logged in as ${d.me}`;
     table();
     if (open) detail(open);
   } catch (err) {

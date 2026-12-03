@@ -12,6 +12,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .a-kicker { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bolt); }
 .admin h1 { margin: 4px 0 6px; font: 400 clamp(36px, 5vw, 56px)/0.95 Anton, Impact, sans-serif; text-transform: uppercase; }
 .a-sub { margin: 0; max-width: 62ch; color: var(--text-2); }
+.a-side { display: grid; gap: 12px; justify-items: end; }
+.a-me { margin: 0; font-size: 13px; color: var(--text-2); }
+.a-me a { color: var(--bolt); text-underline-offset: 3px; }
 .a-filters { display: flex; flex-wrap: wrap; gap: 6px; }
 .a-filters button, .a-ghost { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: none; font-size: 13px; }
 .a-filters button[aria-pressed='true'] { background: var(--bar); border-color: var(--bar); color: #fff; }
@@ -26,7 +29,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .a-table tr:last-child td { border-bottom: 0; }
 .a-table tr.is-open td { background: rgba(46, 155, 230, 0.1); }
 .a-table td small { display: block; color: var(--text-2); font-size: 12px; }
-.num { text-align: right; font-variant-numeric: tabular-nums; }
+.num, .a-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .a-person { padding: 0; border: 0; background: none; color: var(--bolt); font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(61, 184, 255, 0.4); }
 .a-flag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: rgba(255, 176, 32, 0.14); color: var(--flag); font-weight: 600; font-size: 12px; }
 .a-empty { color: var(--text-2); padding: 18px 14px; }
