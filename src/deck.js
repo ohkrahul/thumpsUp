@@ -22,14 +22,12 @@ const slides = [...document.querySelectorAll('main > .slide')];
 const builds = new Map();
 
 /** Filled in by the variant (src/variants/*.js) and main.js: how [data-reveal] content enters, the chapter-opener
- * strike on slides marked data-strike, and the variant switch. */
+ * strike on slides marked data-strike. */
 export const config = {
-  name: '',
   enter: (tl, els, pos = 0) => tl.from(els, { y: 40, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.08 }, pos),
   bolt: { glow: 18, width: 2, jag: 0.24, depth: 7 },
   strike: null, // (tl, el)
   arrive: null, // (el): a slide became current (deck) or started playing (scroll)
-  switchVariant: null, // T key
 };
 const MOVE = 1.1; // seconds for the slide-to-slide glide
 const SCROLL_PLAY = 1.4; // seconds: on the scrolling page a slide's whole entrance is compressed to this (people scroll on)
@@ -177,9 +175,9 @@ const navLinks = [...nav.querySelectorAll('a')].map((a) => ({ a, i: slides.findI
 const hud = document.createElement('div');
 hud.className = 'present-hud';
 hud.innerHTML = `<button class="ph-btn" type="button" aria-label="Previous">‹</button>
-  <span class="ph-count"></span><span class="ph-label"></span><button class="ph-deck" type="button" title="Switch the look (T)"></button><span class="ph-step"></span>
+  <span class="ph-count"></span><span class="ph-label"></span><span class="ph-step"></span>
   <button class="ph-btn" type="button" aria-label="Next">›</button>`;
-const [hudPrev, hudCount, hudLabel, hudDeck, hudStep, hudNext] = hud.children;
+const [hudPrev, hudCount, hudLabel, hudStep, hudNext] = hud.children;
 let fresh;
 
 function update() {
@@ -195,7 +193,6 @@ function update() {
 
   hudCount.textContent = `${String(i + 1).padStart(2, '0')} / ${slides.length}`;
   hudLabel.textContent = d.label;
-  hudDeck.textContent = config.name;
   hudStep.textContent = current.stops.length > 1 ? `click ${stop + 1}/${current.stops.length}` : '';
   hud.classList.add('is-fresh');
   clearTimeout(fresh);
@@ -215,7 +212,6 @@ const dialogOpen = () => !!document.querySelector('dialog[open]');
 
 function listen() {
   navLinks.forEach(({ a, i }) => a.addEventListener('click', (e) => (e.preventDefault(), setMenu(false), go(i))));
-  hudDeck.addEventListener('click', () => config.switchVariant?.());
   header.querySelector('.logo').addEventListener('click', (e) => (e.preventDefault(), setMenu(false), go(0)));
   menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
   addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
@@ -224,7 +220,6 @@ function listen() {
   addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.repeat || e.metaKey || e.ctrlKey || e.altKey || dialogOpen()) return;
     if (e.key === 'p' || e.key === 'P') return void (hud.hidden = !hud.hidden);
-    if (e.key === 't' || e.key === 'T') return void config.switchVariant?.();
     if (e.key === 'Home') return void (e.preventDefault(), go(0));
     if (e.key === 'End') return void (e.preventDefault(), go(slides.length - 1));
     const dir = FORWARD.has(e.key) ? 1 : BACK.has(e.key) ? -1 : 0;

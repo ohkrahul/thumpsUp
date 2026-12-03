@@ -1,4 +1,4 @@
-// End-to-end check of all three looks. Run against the dev server (URL=http://localhost:5180) or `npm run preview`
+// End-to-end check of the deck (Storm Night, the one look). Run against the dev server (URL=http://localhost:5180) or `npm run preview`
 // (default http://localhost:4174). Exits non-zero on any failure.
 //  Deck (1440×900 and 1920×1080): clicks through every slide and build; no page errors or failed requests; every
 //  image on every slide decoded; videos not in error; frame times while it runs.
@@ -6,7 +6,7 @@
 import { chromium } from 'playwright-core';
 
 const URL = process.env.URL || 'http://localhost:4174';
-const LOOKS = (process.env.LOOKS || 'storm,red,steel').split(','); // LOOKS=storm for a quick pass: all three share the same scripts
+const LOOKS = ['storm']; // the path is a shared link (/storm); every path shows the one look
 const fails = [];
 const browser = await chromium.launch({ channel: process.env.CHANNEL || 'msedge' });
 
