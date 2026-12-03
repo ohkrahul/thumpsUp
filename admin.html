@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Who watched · Thums Up</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13'%3E%3Cpath fill='%23D9141E' d='M6 0 0 7.5h4.2L3 13l7-8.1H5.6z'/%3E%3C/svg%3E" />
+  <style>html{background:#050A24}</style>
+</head>
+<body class="admin">
+  <header class="a-head">
+    <div>
+      <p class="a-kicker">Thums Up · both sites</p>
+      <h1>Who watched</h1>
+      <p class="a-sub">Active time only: the clock runs while the tab is visible and the viewer moved, clicked, scrolled or typed in the last 2 minutes.</p>
+    </div>
+    <div class="a-filters" role="group" aria-label="Site">
+      <button type="button" data-site="" aria-pressed="true">All</button>
+      <button type="button" data-site="main" aria-pressed="false">Main pitch</button>
+      <button type="button" data-site="mural" aria-pressed="false">Mural link</button>
+      <button type="button" id="refresh" class="a-ghost">Refresh</button>
+    </div>
+  </header>
+  <section class="a-tiles" id="tiles" aria-label="Totals"></section>
+  <section class="a-panel">
+    <table class="a-table">
+      <thead><tr><th>Viewer</th><th>Site</th><th class="num">Visits</th><th class="num">Active time</th><th>Furthest slide</th><th class="num">Captures</th><th>Last device · place</th><th>Last seen</th></tr></thead>
+      <tbody id="people"><tr><td colspan="8" class="a-empty">Loading…</td></tr></tbody>
+    </table>
+  </section>
+  <section id="detail" class="a-detail" hidden></section>
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>

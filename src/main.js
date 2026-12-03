@@ -7,6 +7,7 @@ import * as deck from './deck.js';
 import * as slides from './sections/slides.js';
 import './variants/storm.css';
 import storm from './variants/storm.js';
+import * as track from './track.js';
 import { venues, hosts, creators, pushes, phases, runOfShow, sumFollowers, fmtFollowers } from './data/content.js';
 
 // One look: Storm Night, the client's pick (Red Thunder and Steel Warehouse are retired). /storm, /red and /steel
@@ -43,6 +44,7 @@ async function start() {
   slides.init();
   document.documentElement.classList.remove('is-loading');
   deck.start(0.2);
+  track.start(); // who watched which slide, for how long (api/track.js)
   document.documentElement.classList.add('is-ready'); // read by scripts/smoke.mjs
 }
 

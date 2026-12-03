@@ -15,7 +15,7 @@ async function open(look, viewport, extra = {}) {
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
   // our own page only: the embedded Instagram / YouTube players log and fetch things we don't control
-  const ours = (u) => !u || u.startsWith(URL);
+  const ours = (u) => !u || (u.startsWith(URL) && !u.includes('/api/')); // /api runs only on Vercel (vercel dev)
   page.on('console', (m) => m.type() === 'error' && ours(m.location()?.url) && errs.push(m.text()));
   page.on('requestfailed', (r) => ours(r.url()) && !/ERR_ABORTED/.test(r.failure()?.errorText) && errs.push(`request failed ${r.url()}`));
   page.on('response', (r) => ours(r.url()) && r.status() >= 400 && errs.push(`HTTP ${r.status()} ${r.url()}`));
